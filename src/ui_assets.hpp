@@ -181,9 +181,9 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--border);
   min-width: 38px; height: 30px; font-weight: 900; font-size: 14px;
   background: #1b1f2c; color: #f2f5fa; border: 1px solid #4f82f5; border-radius: 6px;
 }
-.archive-a-btn.glow {
-  background: #fcee0a; color: #0a0b10; border: 2px solid #00f0ff;
-  box-shadow: 0 0 12px rgba(252,238,10,0.75);
+.archive-a-btn.glow, .archive-a-btn.glow:hover {
+  background: #fcee0a !important; color: #0a0b10 !important; border: 2px solid #00f0ff !important;
+  box-shadow: 0 0 14px rgba(252,238,10,0.85);
 }
 
 /* Help Drawer */

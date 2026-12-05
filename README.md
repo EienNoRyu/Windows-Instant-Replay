@@ -48,3 +48,17 @@ cmake --build build --config Release --parallel
 ## License
 
 MIT License — see [LICENSE](LICENSE).
+
+## Live Windows Server 2025 VM Verification & Screenshots
+
+<p align="center">
+  <img src="docs/assets/demo_hud_navigation.gif" alt="Live Windows VM HUD Walkthrough GIF" width="95%" />
+</p>
+
+| Media Metrics (Cyberpunk 2077 2.5D HUD) | System Settings & Win32 RAM Trim (`8.9 MB -> 2.1 MB`) |
+| :---: | :---: |
+| ![Media Metrics](docs/assets/live_media_metrics.png) | ![System Settings](docs/assets/live_system_settings.png) |
+
+| Logs & Console (Glowing `[A]` Archive Export Popup) | Dashboard Overlay (Universal Video Player at Frame 27) |
+| :---: | :---: |
+| ![Logs and Popups](docs/assets/live_logs_and_popups.png) | ![Dashboard Player](docs/assets/live_dashboard_player.png) |
