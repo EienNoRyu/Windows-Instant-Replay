@@ -13,8 +13,11 @@ jobs:
   build-and-lbbdsa:
     runs-on: windows-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Checkout SHA-256 Repository
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch "$env:GITHUB_REF_NAME" "https://github.com/$env:GITHUB_REPOSITORY.git" .
+          git log -1 --oneline
 
       - name: Setup FFmpeg (for live recording, ring buffer & Dashboard playback LBBDSA)
         shell: pwsh
