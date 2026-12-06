@@ -75,18 +75,32 @@ jobs:
           "$hash  WindowsInstantReplay_v4.0.0_Cpp23_Win64.zip" | Out-File -Encoding ascii release_out\SHA256SUMS.txt
           Get-Content release_out\SHA256SUMS.txt
 
+      - name: Generate Issue-Linked Release Notes
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $issueLines = gh issue list --state all --limit 25 --json number,title,state --jq '.[] | "- #\(.number) [\(.state)] \(.title)"' 2>$null
+          $notes = @(
+            "## Windows Instant Replay `v4.0.0-cpp23`",
+            "100% Native Windows C++23 conversion of `python-instant-replay v4.0` — zero Python runtime, zero PySide6 DLL bloat, native Win32 WASAPI loopback, lock-free RAM/Disk `ClockRing`, all 140 settings, all 16 Cyberpunk 2077 2.5D HUD groups, and Universal FFmpeg Dashboard Video Player.",
+            "",
+            "- Built and LBBDSA-verified natively on **Windows Server 2025 (`windows-latest`)**.",
+            "- All 6 native Win32 programmatic gates + 5 live visual captures + 0 console errors + 0 lingering processes verified.",
+            "",
+            "### Tracked GitHub Issues",
+            ($issueLines -join "`n")
+          ) -join "`n"
+          $notes | Out-File -Encoding utf8 release_out/release_notes.md
+
       - name: Publish Permanent GitHub Release
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v4.0.0-cpp23' }}
           name: "Windows Instant Replay v4.0.0 (C++23 Cyberpunk 2077 2.5D HUD Edition)"
-          body: |
-            ## Windows Instant Replay `v4.0.0-cpp23`
-            100% Native Windows C++23 conversion of `python-instant-replay v4.0` — zero Python runtime, zero PySide6 DLL bloat, native Win32 WASAPI loopback, lock-free RAM/Disk `ClockRing`, all 140 settings, all 16 Cyberpunk 2077 2.5D HUD groups, and Universal FFmpeg Dashboard Video Player.
-
-            - Built and LBBDSA-verified natively on **Windows Server 2025 (`windows-latest`)**.
-            - All 6 native Win32 programmatic gates + 5 live visual captures + 0 console errors + 0 lingering processes verified.
+          body_path: release_out/release_notes.md
           files: |
             release_out/WindowsInstantReplay_v4.0.0_Cpp23_Win64.zip
             release_out/SHA256SUMS.txt
